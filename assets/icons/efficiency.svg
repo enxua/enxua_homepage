@@ -1,0 +1,21 @@
+<svg width="96" height="96" viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- step 1 (low, left) -->
+  <path d="M28 62 L42 70 L28 78 L14 70 Z" fill="#FCFCFC" stroke="#050419" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M14 70 L14 78 L28 86 L28 78 Z" fill="#E6E6E8" stroke="#050419" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M42 70 L42 78 L28 86 L28 78 Z" fill="#050419" stroke="#050419" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- step 2 (middle) -->
+  <path d="M48 50 L62 58 L48 66 L34 58 Z" fill="#FCFCFC" stroke="#050419" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M34 58 L34 78 L48 86 L48 66 Z" fill="#E6E6E8" stroke="#050419" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M62 58 L62 78 L48 86 L48 66 Z" fill="#050419" stroke="#050419" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M52 72 L58 68.5 M52 77 L58 73.5" stroke="#FCFCFC" stroke-linecap="round"/>
+  <!-- step 3 (tall, right) -->
+  <path d="M68 38 L82 46 L68 54 L54 46 Z" fill="#FCFCFC" stroke="#050419" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M54 46 L54 78 L68 86 L68 54 Z" fill="#E6E6E8" stroke="#050419" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M82 46 L82 78 L68 86 L68 54 Z" fill="#050419" stroke="#050419" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M72 60 L78 56.5 M72 65 L78 61.5 M72 70 L78 66.5" stroke="#FCFCFC" stroke-linecap="round"/>
+  <!-- lightning bolt above the top step -->
+  <path d="M70 6 L58 30 L66 30 L61 46 L76 23 L68 23 L74 6 Z" transform="translate(4,-2)" fill="#E6E6E8" stroke="#050419" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M70 6 L58 30 L66 30 L61 46 L76 23 L68 23 L74 6 Z" fill="#050419" stroke="#050419" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- motion ticks -->
+  <path d="M40 26 L46 22.5 M34 36 L40 32.5" stroke="#050419" stroke-linecap="round"/>
+</svg>

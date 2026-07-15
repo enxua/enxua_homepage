@@ -1,0 +1,10 @@
+# Claude Code local config
+.claude/
+
+# local backup archives
+*.zip
+
+# OS junk
+Thumbs.db
+desktop.ini
+.DS_Store

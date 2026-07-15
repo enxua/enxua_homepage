@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Products | ENXUA</title>
+  <meta name="description" content="ENXUA의 제품과 프로젝트 — AI 워크플로 자동화, 불량 검출 설비, 의료 관리 소프트웨어" />
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="is-loading legal-page">
+
+  <!-- ===== Loader ===== -->
+  <div id="loader" class="loader" aria-hidden="true">
+    <img src="assets/logo.svg" class="loader__logo" alt="" />
+    <span class="loader__bar"><span class="loader__fill"></span></span>
+  </div>
+
+  <!-- ===== Header ===== -->
+  <header class="header">
+    <a href="index.html" class="header__logo" aria-label="ENXUA Home">
+      <img src="assets/logo.svg" alt="" class="logo-icon" />
+      <span class="logo-mark">ENXUA</span>
+    </a>
+    <nav class="header__nav">
+      <a href="index.html#vision" class="header__link" data-i18n="menu_vision">비전</a>
+      <a href="index.html#faq" class="header__link" data-i18n="menu_who">우리는?</a>
+    </nav>
+    <div class="header__actions">
+      <div class="lang-switch" id="lang-switch">
+        <button type="button" class="lang-switch__btn" id="lang-btn" aria-haspopup="listbox" aria-label="Language">
+          <span class="lang-switch__flag" id="lang-btn-flag">🇺🇸</span>
+          <span class="lang-switch__name" id="lang-btn-name">English</span>
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <ul class="lang-switch__menu" id="lang-menu" role="listbox"></ul>
+      </div>
+      <a href="products.html" class="btn btn--ghost">
+        <span class="btn-label-full" data-i18n="learn_more">주요 개발 제품</span>
+        <span class="btn-label-short">More</span>
+      </a>
+      <a href="index.html#cta" class="btn btn--dark" data-i18n="menu_contact_cta">문의하기</a>
+    </div>
+    <button class="header__burger" aria-label="Menu">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <main class="page">
+
+    <!-- ===== Products intro ===== -->
+    <section class="products">
+      <div class="products__head">
+        <span class="standards__eyebrow">PRODUCTS</span>
+        <h1 class="products__title" data-i18n="products_title">주요 개발 제품</h1>
+        <p class="products__sub" data-i18n="products_sub">
+          현장에서 검증된 ENXUA의 기술로 만든 제품과 프로젝트
+        </p>
+      </div>
+
+      <!-- ===== Product 1 ===== -->
+      <article class="product">
+        <div class="product__visual">
+          <div class="product__chrome"><span></span><span></span><span></span></div>
+          <img src="assets/products/product1.png" alt="AI 응용 워크플로 자동화 플랫폼 화면"
+               onerror="if(!this.dataset.retried){this.dataset.retried=1;this.src=this.src.replace('.png','.jpg');}else{this.parentElement.classList.add('no-img');}" />
+          <div class="product__ph">
+            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="10" width="52" height="36" rx="3"/><path d="M6 20h52M14 30h12M14 38h20" stroke-linecap="round"/><circle cx="44" cy="34" r="7"/><path d="m44 30 1.2 2.5 2.8.4-2 2 .5 2.7-2.5-1.3-2.5 1.3.5-2.7-2-2 2.8-.4z" fill="currentColor" stroke="none"/><path d="M24 54h16M32 46v8" stroke-linecap="round"/></svg>
+          </div>
+        </div>
+        <div class="product__body">
+          <span class="product__num">PRODUCT 01</span>
+          <h2 data-i18n="prod1_title">AI 응용 워크플로 자동화 기술</h2>
+          <p data-i18n="prod1_desc">
+            비전공자도 전문 지식 없이 제조 프로세스에 쉽게 접근하고 운용할 수 있는
+            '사용자 중심의 지능형 제조 자동화 생태계'를 구축합니다.
+          </p>
+          <div class="product__tags">
+            <span>Workflow Automation</span>
+            <span>MCP Integration</span>
+            <span>AI Dashboard</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- ===== Product 2 ===== -->
+      <article class="product">
+        <div class="product__visual">
+          <div class="product__chrome"><span></span><span></span><span></span></div>
+          <img src="assets/products/product2.png" alt="허브 어셈블리 리어 휠 불량 검출 설비"
+               onerror="if(!this.dataset.retried){this.dataset.retried=1;this.src=this.src.replace('.png','.jpg');}else{this.parentElement.classList.add('no-img');}" />
+          <div class="product__ph">
+            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2"><rect x="10" y="8" width="44" height="26" rx="2"/><path d="M18 16h12M18 22h8" stroke-linecap="round"/><circle cx="44" cy="21" r="6"/><path d="m41 21 2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 34v6M14 40h36v6H14z"/><circle cx="32" cy="52" r="7"/><circle cx="32" cy="52" r="2.6" fill="currentColor" stroke="none"/></svg>
+          </div>
+        </div>
+        <div class="product__body">
+          <span class="product__num">PRODUCT 02</span>
+          <h2 data-i18n="prod2_title">허브 어셈블리 리어 휠 불량 검출 설비</h2>
+          <p data-i18n="prod2_desc">
+            자동차 부품에 투입되는 허브 어셈블리 리어 휠 제품을 모터 동작을 통해
+            정상품/불량품으로 판별하는 검사 설비입니다.
+          </p>
+          <div class="product__tags">
+            <span>Motor-driven Test</span>
+            <span>OK / NG Detection</span>
+            <span>Inspection UI</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- ===== Product 3 ===== -->
+      <article class="product">
+        <div class="product__visual">
+          <div class="product__chrome"><span></span><span></span><span></span></div>
+          <img src="assets/products/product3.png" alt="한의원 조제·환자 관리 프로그램 화면"
+               onerror="if(!this.dataset.retried){this.dataset.retried=1;this.src=this.src.replace('.png','.jpg');}else{this.parentElement.classList.add('no-img');}" />
+          <div class="product__ph">
+            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="48" height="48" rx="3"/><path d="M8 18h48M18 8v48" /><path d="M24 28h24M24 36h18M24 44h22" stroke-linecap="round"/><path d="M13 26v4M11 28h4M13 38v4M11 40h4" stroke-linecap="round"/></svg>
+          </div>
+        </div>
+        <div class="product__body">
+          <span class="product__num">PRODUCT 03</span>
+          <h2 data-i18n="prod3_title">한의원 조제·환자 관리 프로그램 제작</h2>
+          <p data-i18n="prod3_desc">
+            작성된 지 오래된 프로그램을 최신 환경으로 마이그레이션하고
+            문제점을 개선하는 작업을 수행했습니다.
+          </p>
+          <div class="product__tags">
+            <span>Legacy Migration</span>
+            <span>Order / Dispensing</span>
+            <span>Patient Management</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- ===== bottom CTA ===== -->
+      <div class="products__cta">
+        <a href="index.html#cta" class="btn btn--dark btn--lg" data-i18n="menu_contact_cta">문의하기</a>
+      </div>
+    </section>
+
+    <!-- ===== Footer ===== -->
+    <footer class="footer">
+      <div class="footer__top">
+        <div class="footer__left">
+          <a href="index.html" class="footer__logo" aria-label="ENXUA">
+            <img src="assets/logo.svg" alt="" class="logo-icon" />
+            <span class="logo-mark">ENXUA</span>
+          </a>
+          <address class="footer__info">
+            <span class="footer__info-line">
+              <svg class="footer__info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+              주소 : 충청남도 아산시 탕정면 선문로 221번길 70 선문대학교 산학협력관 312A호
+            </span>
+            <span class="footer__info-line">
+              <svg class="footer__info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+              이메일 : <a href="mailto:un@enxua.com">un@enxua.com</a>
+            </span>
+          </address>
+        </div>
+        <nav class="footer__nav">
+          <a href="index.html#vision" data-i18n="menu_vision">비전</a>
+          <a href="index.html#faq" data-i18n="menu_who">우리는?</a>
+          <a href="index.html#cta" data-i18n="menu_contact_cta">문의하기</a>
+        </nav>
+      </div>
+      <div class="footer__bottom">
+        <span>© 2026 ENXUA Corporation. All rights reserved.</span>
+        <div class="footer__legal">
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms of Service</a>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script src="js/main.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/transitions.js"></script>
+</body>
+</html>
