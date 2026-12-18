@@ -40,8 +40,14 @@
       <img src="assets/logo.svg" alt="" class="logo-icon" />
       <span class="logo-mark">ENXUA</span>
     </a>
+    <nav class="scenes" aria-label="3D scenes">
+      <a href="#flow" class="scenes__btn" data-goto="1" data-scene="1"><span class="scenes__num">[01]</span><span class="scenes__name"><span data-i18n="menu_core">정체성</span></span></a>
+      <a href="#factory" class="scenes__btn" data-goto="2" data-scene="2"><span class="scenes__num">[02]</span><span class="scenes__name"><span data-i18n="menu_solutions">효율성</span></span></a>
+      <a href="#data" class="scenes__btn" data-goto="3" data-scene="3"><span class="scenes__num">[03]</span><span class="scenes__name"><span data-i18n="menu_impact">가치</span></span></a>
+      <a href="#global" class="scenes__btn" data-goto="4" data-scene="4"><span class="scenes__num">[04]</span><span class="scenes__name"><span data-i18n="menu_global">연결</span></span></a>
+    </nav>
     <nav class="header__nav">
-      <a href="#vision" class="header__link" data-i18n="menu_vision">비전</a>
+      <a href="#vision" data-goto="5" class="header__link" data-i18n="menu_vision">비전</a>
       <a href="#faq" class="header__link" data-i18n="menu_who">우리는?</a>
       <a href="#cta" class="header__link header__link--contact" data-i18n="menu_contact_cta">문의하기</a>
     </nav>
@@ -72,14 +78,6 @@
     <div class="world__veil"></div>
   </div>
 
-  <nav class="rail" aria-label="ENXUA">
-    <button type="button" data-goto="1" data-rail="1"><i></i><span data-i18n="menu_core">정체성</span></button>
-    <button type="button" data-goto="2" data-rail="2"><i></i><span data-i18n="menu_solutions">효율성</span></button>
-    <button type="button" data-goto="3" data-rail="3"><i></i><span data-i18n="menu_impact">가치</span></button>
-    <button type="button" data-goto="4" data-rail="4"><i></i><span data-i18n="menu_global">연결</span></button>
-    <button type="button" data-goto="5" data-rail="5"><i></i><span data-i18n="menu_vision">비전</span></button>
-  </nav>
-
   <main class="page">
 
     <!-- ===== Hero ===== -->
@@ -100,7 +98,7 @@
     <section class="chapter" data-chapter="1" id="flow">
       <div class="chapter__stick">
         <div class="chapter__copy">
-          <span class="chapter__num">01</span>
+          <span class="chapter__num">[01]</span>
           <h2 class="chapter__title" data-i18n="sec2_title">AI 기반의 완벽한 디지털 전환 솔루션</h2>
           <p class="chapter__sub" data-i18n="sec2_sub">아날로그의 복잡성을 넘어서 완벽한 디지털 코드의 세계로 안내합니다.</p>
         </div>
@@ -110,7 +108,7 @@
     <section class="chapter" data-chapter="2" id="factory">
       <div class="chapter__stick">
         <div class="chapter__copy">
-          <span class="chapter__num">02</span>
+          <span class="chapter__num">[02]</span>
           <h2 class="chapter__title" data-i18n="sec3_title">복잡한 공정을 지능형 워크플로우로</h2>
           <p class="chapter__sub" data-i18n="sec3_sub">스마트 팩토리부터 비즈니스 자동화까지 최첨단 워크플로우를 제공합니다.</p>
         </div>
@@ -120,7 +118,7 @@
     <section class="chapter" data-chapter="3" id="data">
       <div class="chapter__stick">
         <div class="chapter__copy">
-          <span class="chapter__num">03</span>
+          <span class="chapter__num">[03]</span>
           <h2 class="chapter__title" data-i18n="sec4_title">데이터에서 가치를, 기술에서 미래를</h2>
           <p class="chapter__sub" data-i18n="sec4_sub">사람과 인공지능이 결합하여 전례 없는 시너지를 생성합니다.</p>
         </div>
@@ -130,7 +128,7 @@
     <section class="chapter" data-chapter="4" id="global">
       <div class="chapter__stick">
         <div class="chapter__copy">
-          <span class="chapter__num">04</span>
+          <span class="chapter__num">[04]</span>
           <h2 class="chapter__title" data-i18n="sec5_title">전 세계 어디서나 ENXUA의 지능형 엔진을 만나보세요</h2>
           <p class="chapter__sub" data-i18n="sec5_sub">글로벌 노드를 통한 클라우드 기반 인공지능 엣지 컴퓨팅을 지원합니다.</p>
         </div>
@@ -148,42 +146,34 @@
         </div>
         <div class="vision__copy">
           <h2 class="vision__title" data-i18n="vision_title">디지털 생태계의<br />새로운 지평을 열다</h2>
-          <ul class="pillars">
-            <li class="pillar-row">
-              <button type="button" class="pillar-row__btn" data-goto="1">
+          <ul class="bento">
+            <li>
+              <a href="#flow" class="tile" data-goto="1">
                 <img src="assets/icons/identity.svg" width="44" height="44" alt="" />
-                <span>
-                  <strong data-i18n="menu_core">정체성</strong>
-                  <span class="pillar-row__desc" data-i18n="core_desc">완벽한 디지털 코드 영역으로의 전환을 이끄는 엔터프라이즈 AI 기업입니다.</span>
-                </span>
-              </button>
+                <strong data-i18n="menu_core">정체성</strong>
+                <span class="tile__desc" data-i18n="core_desc">완벽한 디지털 코드 영역으로의 전환을 이끄는 엔터프라이즈 AI 기업입니다.</span>
+              </a>
             </li>
-            <li class="pillar-row">
-              <button type="button" class="pillar-row__btn" data-goto="2">
+            <li>
+              <a href="#factory" class="tile" data-goto="2">
                 <img src="assets/icons/efficiency.svg" width="44" height="44" alt="" />
-                <span>
-                  <strong data-i18n="menu_solutions">효율성</strong>
-                  <span class="pillar-row__desc" data-i18n="solutions_desc">복잡한 아날로그 공정을 지능형 디지털 워크플로우로 전환합니다.</span>
-                </span>
-              </button>
+                <strong data-i18n="menu_solutions">효율성</strong>
+                <span class="tile__desc" data-i18n="solutions_desc">복잡한 아날로그 공정을 지능형 디지털 워크플로우로 전환합니다.</span>
+              </a>
             </li>
-            <li class="pillar-row">
-              <button type="button" class="pillar-row__btn" data-goto="3">
+            <li>
+              <a href="#data" class="tile" data-goto="3">
                 <img src="assets/icons/value.svg" width="44" height="44" alt="" />
-                <span>
-                  <strong data-i18n="menu_impact">가치</strong>
-                  <span class="pillar-row__desc" data-i18n="impact_desc">사람과 인공지능이 결합해 전례 없는 파괴적 가치를 창출합니다.</span>
-                </span>
-              </button>
+                <strong data-i18n="menu_impact">가치</strong>
+                <span class="tile__desc" data-i18n="impact_desc">사람과 인공지능이 결합해 전례 없는 파괴적 가치를 창출합니다.</span>
+              </a>
             </li>
-            <li class="pillar-row">
-              <button type="button" class="pillar-row__btn" data-goto="4">
+            <li>
+              <a href="#global" class="tile" data-goto="4">
                 <img src="assets/icons/connect.svg" width="44" height="44" alt="" />
-                <span>
-                  <strong data-i18n="menu_global">연결</strong>
-                  <span class="pillar-row__desc" data-i18n="global_desc">글로벌 노드를 통한 클라우드 AI 엣지 컴퓨팅으로 세계를 연결합니다.</span>
-                </span>
-              </button>
+                <strong data-i18n="menu_global">연결</strong>
+                <span class="tile__desc" data-i18n="global_desc">글로벌 노드를 통한 클라우드 AI 엣지 컴퓨팅으로 세계를 연결합니다.</span>
+              </a>
             </li>
           </ul>
         </div>
@@ -191,54 +181,26 @@
     </section>
 
     <!-- ===== FAQ ===== -->
-    <section class="faq" id="faq" data-solid>
-      <h2 class="faq__title reveal" data-i18n="faq_title">ENXUA는 무엇을 하나요?</h2>
-      <div class="faq__list">
-
-        <details class="faq__item reveal">
-          <summary>
-            <span data-i18n="q1">ENXUA는 어떤 기업인가요?</span>
-            <svg class="faq__chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
-          </summary>
-          <div class="faq__answer">
-            <p data-i18n="a1">
-              ENXUA(엔슈아)는 완벽한 디지털 코드 영역으로의 전환을 돕는 엔터프라이즈
-              AI 기반 디지털 전환(DX) 종합 솔루션 기업입니다.
-            </p>
-          </div>
-        </details>
-
-        <details class="faq__item reveal">
-          <summary>
-            <span data-i18n="q2">ENXUA의 핵심 역량은 무엇인가요?</span>
-            <svg class="faq__chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
-          </summary>
-          <div class="faq__answer">
-            <p data-i18n="a2">
-              스마트 팩토리, 비즈니스 자동화, 글로벌 AI 엣지 컴퓨팅을 활용하여
-              복잡한 아날로그 공정을 지능형 디지털 워크플로우로 전환하는 데
-              특화되어 있습니다.
-            </p>
-          </div>
-        </details>
-
-        <details class="faq__item reveal">
-          <summary>
-            <span data-i18n="q3">ENXUA가 그리는 미래 DX 생태계는?</span>
-            <svg class="faq__chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
-          </summary>
-          <div class="faq__answer">
-            <p data-i18n="a3">
-              인간의 지성과 인공지능이 결합해 전례 없는 시너지를 발휘하며,
-              파괴적인 가치를 창출하는 글로벌 네트워크 생태계입니다.
-            </p>
-          </div>
-        </details>
-
-      </div>
-
-      <div class="faq__more reveal">
-        <a href="products.html" class="btn btn--dark" data-i18n="learn_more">주요 개발 제품</a>
+    <section class="about-bento" id="faq" data-solid>
+      <div class="about-bento__grid">
+        <h2 class="card card--title reveal" data-i18n="faq_title">ENXUA는 무엇을 하나요?</h2>
+        <article class="card card--q1 reveal">
+          <h3 data-i18n="q1">ENXUA는 어떤 기업인가요?</h3>
+          <p data-i18n="a1">ENXUA(엔슈아)는 완벽한 디지털 코드 영역으로의 전환을 돕는 엔터프라이즈 AI 기반 디지털 전환(DX) 종합 솔루션 기업입니다.</p>
+        </article>
+        <article class="card card--q2 reveal">
+          <h3 data-i18n="q2">ENXUA의 핵심 역량은 무엇인가요?</h3>
+          <p data-i18n="a2">스마트 팩토리, 비즈니스 자동화, 글로벌 AI 엣지 컴퓨팅을 활용하여 복잡한 아날로그 공정을 지능형 디지털 워크플로우로 전환하는 데 특화되어 있습니다.</p>
+        </article>
+        <article class="card card--q3 reveal">
+          <h3 data-i18n="q3">ENXUA가 그리는 미래 DX 생태계는?</h3>
+          <p data-i18n="a3">인간의 지성과 인공지능이 결합해 전례 없는 시너지를 발휘하며, 파괴적인 가치를 창출하는 글로벌 네트워크 생태계입니다.</p>
+        </article>
+        <a href="products.html" class="card card--products reveal">
+          <img src="assets/products/product2.webp" width="929" height="929" loading="lazy" decoding="async" alt="" />
+          <span class="card__go"><span data-i18n="learn_more">주요 개발 제품</span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
       </div>
     </section>
 
@@ -256,29 +218,34 @@
 
         <form class="contact-form reveal" id="contact-form" novalidate>
           <div class="input-group" id="group-name">
-            <input type="text" id="cf-name" placeholder="이름" autocomplete="name" data-i18n-attr="placeholder=form_name" />
+            <label for="cf-name" data-i18n="form_name">이름</label>
+            <input type="text" id="cf-name" autocomplete="name" aria-describedby="err-name" />
             <span class="field-error" id="err-name">이름을 입력해 주세요.</span>
           </div>
 
           <div class="input-group" id="group-email">
-            <input type="email" id="cf-email" placeholder="이메일" autocomplete="email" data-i18n-attr="placeholder=form_email" />
+            <label for="cf-email" data-i18n="form_email">이메일</label>
+            <input type="email" id="cf-email" autocomplete="email" aria-describedby="err-email" />
             <span class="field-error" id="err-email">이메일 주소를 입력해 주세요.</span>
           </div>
 
           <div class="input-group" id="group-phone">
-            <input type="tel" id="cf-phone" placeholder="연락처 (예: 010-1234-5678)" autocomplete="tel" data-i18n-attr="placeholder=form_phone" />
+            <label for="cf-phone" data-i18n="form_phone">연락처 (예: 010-1234-5678)</label>
+            <input type="tel" id="cf-phone" autocomplete="tel" aria-describedby="err-phone" />
             <span class="field-error" id="err-phone">연락처를 입력해 주세요.</span>
           </div>
 
           <div class="input-group" id="group-message">
-            <textarea rows="4" id="cf-message" placeholder="프로젝트에 대해 알려주세요..." data-i18n-attr="placeholder=form_msg"></textarea>
+            <label for="cf-message" data-i18n="form_msg">프로젝트에 대해 알려주세요...</label>
+            <textarea rows="4" id="cf-message" aria-describedby="err-message"></textarea>
             <span class="field-error" id="err-message">의견을 입력해 주세요.</span>
           </div>
 
           <button type="submit" class="btn btn--light btn-submit" id="btn-submit" data-i18n="form_submit">문의 보내기</button>
+          <p class="form-status" id="form-status" role="status"></p>
 
-          <div class="form-success hidden" id="form-success">
-            <span class="success-icon">✉️</span>
+          <div class="form-success hidden" id="form-success" role="status">
+            <svg class="success-icon" width="56" height="56" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="28" cy="28" r="25"/><path pathLength="1" d="m17 29 8 8 15-17"/></svg>
             <p data-i18n="form_success">소중한 의견 감사합니다.<br />연락 드리겠습니다.</p>
           </div>
         </form>

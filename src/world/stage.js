@@ -43,7 +43,7 @@ const finalShader = {
       c = mix(c, vec3(.18, .5, 1.), tick * .8);
     }
     vec2 q = vUv - .5; c *= 1. - vig * smoothstep(.35, .95, length(q * vec2(1.05, 1.)));
-    c += (hash(p + fract(time)) - .5) * .014;
+    c += (hash(p + fract(time)) - .5) * .026;
     gl_FragColor = vec4(c, 1.);
   }`,
 };

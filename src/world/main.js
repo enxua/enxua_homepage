@@ -59,6 +59,9 @@ const MOOD = [
   { u: 7, top: c(0x050419), bot: c(0x232a6e), sun: c(0x8aa4ff), si: 1.1, hemi: 0.34, env: 0.15, night: 1 },
 ];
 
+/* set by start(): flies the camera straight to wherever the page was just scrolled */
+let travel = null;
+
 function start() {
   const tier = coarse || (navigator.hardwareConcurrency || 8) <= 4 ? 0 : 1;
   // Software rendering (search crawlers, some remote desktops) runs this at ~3 fps: throw, so the light fallback shows instead.
@@ -127,25 +130,31 @@ function start() {
 
   /* lens follows the pointer; drifts alone until someone takes it */
   const lens = { x: 0, y: 0, tx: 0, ty: 0, r: 0, held: false, over: true, last: -99 };
-  addEventListener('pointermove', (e) => { if (e.pointerType === 'touch') return; lens.held = true; lens.tx = e.clientX; lens.ty = e.clientY; lens.over = !e.target.closest?.('a,button,input,textarea,details,.header,.rail,.lang-switch,.contact-form,.faq,.footer'); }, { passive: true });
+  addEventListener('pointermove', (e) => { if (e.pointerType === 'touch') return; lens.held = true; lens.tx = e.clientX; lens.ty = e.clientY; lens.over = !e.target.closest?.('a,button,input,textarea,details,.header,.lang-switch,.contact-form,.about-bento,.footer'); }, { passive: true });
   addEventListener('pointerdown', (e) => { if (e.pointerType !== 'touch') return; lens.held = true; lens.tx = e.clientX; lens.ty = e.clientY; lens.last = clock; }, { passive: true });
   document.documentElement.addEventListener('pointerleave', () => { lens.held = false; });
 
-  const pos = new THREE.Vector3(), look = new THREE.Vector3(), tmpC = c(0), rail = [...document.querySelectorAll('[data-rail]')], pins = [...document.querySelectorAll('[data-pin]')], unseen = document.querySelector('.hero__unseen');
+  const pos = new THREE.Vector3(), look = new THREE.Vector3(), tmpC = c(0), marks = [...document.querySelectorAll('[data-scene]')], pins = [...document.querySelectorAll('[data-pin]')], unseen = document.querySelector('.hero__unseen');
   const solid = [...document.querySelectorAll('[data-solid]')];
+  const scenes = document.querySelector('.scenes'), HOP = 1;
+  let hop = null, ox = 0, oy = 0;
+  /* remember the current shot and light; frame() blends from them to the new scene without passing the ones between */
+  travel = () => { if (!reduced) hop = { t: 0, pos: camera.position.clone(), look: look.clone(), ox, oy, top: sky.top.value.clone(), bot: sky.bot.value.clone(), sun: sun.color.clone(), night: sky.night.value, si: sun.intensity, hemi: hemi.intensity, env: scene.environmentIntensity }; };
   let u = scrollU(), mx = 0, my = 0, clock = 0, tone = '', active = -1, prev = performance.now(), slow = 0, frames = 0;
 
   function frame(now, forced, pinned) {
     const dt = Math.min(0.05, (now - prev) / 1000); prev = now; clock += reduced ? 0 : dt;
     resize();
     const target = scrollU(), covered = solid.some((el) => { const q = el.getBoundingClientRect(); return q.top <= 0 && q.bottom >= H - 1; });
-    if (pinned != null) u = pinned; else if (reduced) u = target < 0.5 ? 0.2 : Math.floor(target) + (target >= 6 ? 0.6 : 0.5); else u = covered || Math.abs(target - u) > 1.5 ? target : u + (target - u) * (1 - Math.exp(-5.5 * dt));
+    if (pinned != null) u = pinned; else if (reduced) u = target < 0.5 ? 0.2 : Math.floor(target) + (target >= 6 ? 0.6 : 0.5); else u = covered || hop?.t === 0 || Math.abs(target - u) > 1.5 ? target : u + (target - u) * (1 - Math.exp(-5.5 * dt));
     const t = clock;
+    if (hop && (hop.t += dt) >= HOP) hop = null;
+    const from = hop ? 1 - smooth(0, HOP, hop.t) : 0, blend = (v, w) => v + (w - v) * from;
 
     let k = 0; while (k < MOOD.length - 2 && u > MOOD[k + 1].u) k++;
-    const a = MOOD[k], b = MOOD[k + 1], s = smooth(a.u, b.u, u), mix = (n) => a[n] + (b[n] - a[n]) * s, night = mix('night');
-    sky.top.value.lerpColors(a.top, b.top, s); sky.bot.value.lerpColors(a.bot, b.bot, s); sky.night.value = night;
-    sun.color.lerpColors(a.sun, b.sun, s); sun.intensity = mix('si'); hemi.intensity = mix('hemi'); scene.environmentIntensity = mix('env');
+    const a = MOOD[k], b = MOOD[k + 1], s = smooth(a.u, b.u, u), mix = (n) => { const v = a[n] + (b[n] - a[n]) * s; return hop ? blend(v, hop[n]) : v; }, night = mix('night');
+    sky.top.value.lerpColors(a.top, b.top, s); sky.bot.value.lerpColors(a.bot, b.bot, s); if (hop) { sky.top.value.lerp(hop.top, from); sky.bot.value.lerp(hop.bot, from); } sky.night.value = night;
+    sun.color.lerpColors(a.sun, b.sun, s); if (hop) sun.color.lerp(hop.sun, from); sun.intensity = mix('si'); hemi.intensity = mix('hemi'); scene.environmentIntensity = mix('env');
     scene.fog.color.copy(tmpC.lerpColors(sky.bot.value, sky.top.value, 0.4));
     for (const m of Object.values(M)) if (m.userData.power) m.emissiveIntensity = m.userData.power * (0.55 + night * 0.75);
     stage.bloom.strength = 0.1 + night * 0.4; stage.bloom.threshold = 1.05 - night * 0.3;
@@ -156,11 +165,14 @@ function start() {
     const dist = pos.distanceTo(look); if (!coarse && !reduced) { pos.x += mx * dist * 0.035; pos.y -= my * dist * 0.025; }
     const wide = W / H, over = u < 0.9 || u > 4.95;
     if (wide < 1.5) pos.sub(look).multiplyScalar(Math.min(mobile ? (u > 4.95 ? 2.35 : over ? 1.75 : 1.5) : 1.3, 1.5 / wide)).add(look);
+    const reach = pos.distanceTo(look);
+    if (hop) { const far = pos.distanceTo(hop.pos); pos.lerp(hop.pos, from); look.lerp(hop.look, from); pos.y += Math.sin(Math.PI * from) * far * 0.16; }
     camera.position.copy(pos); camera.lookAt(look); dome.position.copy(pos);
     const heroK = smooth(0.95, 0.4, u), endK = smooth(4.85, 5.2, u), side = 1 - Math.max(heroK, endK);
-    const ox = mobile ? 0 : -W * (0.185 * side + 0.2 * heroK + 0.21 * endK * smooth(5.99, 5.8, u)), oy = mobile ? H * (u > 5.9 ? 0 : 0.17) : H * (0.05 * heroK - 0.02);
+    ox = mobile ? 0 : -W * (0.185 * side + 0.2 * heroK + 0.21 * endK * smooth(5.99, 5.8, u)); oy = mobile ? H * (u > 5.9 ? 0 : 0.17 - 0.045 * endK) : H * (0.05 * heroK - 0.02);
+    if (hop) { ox = blend(ox, hop.ox); oy = blend(oy, hop.oy); }
     camera.setViewOffset(W, H, ox, oy, W, H); camera.updateMatrixWorld();
-    scene.fog.near = dist * 1.1; scene.fog.far = dist * 2.6 + 60;
+    scene.fog.near = reach * 1.1; scene.fog.far = reach * 2.6 + 60;
 
     /* sun + a shadow frustum that tracks the subject */
     const ext = over ? 34 : 15, sc = sun.shadow.camera; sun.target.position.copy(look).setY(0); sun.position.copy(sun.target.position).add(tmp.position.set(-22, 38, 20)); sun.target.updateMatrixWorld();
@@ -190,7 +202,8 @@ function start() {
 
     /* chrome follows the light */
     const dark = u > 2.86 && u < 4.9 ? 'dark' : u > 6.12 ? 'dark' : 'light'; if (dark !== tone) { tone = dark; body.dataset.tone = dark; window.dispatchEvent(new Event('world:tone')); }
-    body.classList.toggle('past-world', target > 5.85); const idx = Math.floor(target + 0.08); if (idx !== active) { active = idx; rail.forEach((el) => el.toggleAttribute('data-on', +el.dataset.rail === idx)); }
+    body.classList.toggle('past-world', target > 5.85); const idx = Math.floor(target + 0.08); if (idx !== active) { active = idx; marks.forEach((el) => { if (+el.dataset.scene === idx) el.setAttribute('aria-current', 'true'); else el.removeAttribute('aria-current'); }); }
+    scenes?.style.setProperty('--at', clamp(target - idx).toFixed(3));
     chapters.forEach((el) => { const n = +el.dataset.chapter; el.toggleAttribute('data-on', n === 0 ? target < 0.3 : n === 5 ? target >= 4.92 : target > n - 0.08 && target < n + 0.6); });
 
     /* skip drawing while an opaque section covers the screen */
@@ -206,11 +219,11 @@ function start() {
   frame(performance.now(), true);
   canvas.classList.add('is-ready'); ready();
   const loop = (n) => { frame(n); requestAnimationFrame(loop); }; requestAnimationFrame(loop);
-  window.__world = { jump(v, time = 3, lx, ly) { clock = time; if (lx != null) { lens.held = true; lens.over = true; lens.tx = lx; lens.ty = ly; } frame(performance.now(), true, v); }, info: renderer.info, get dpr() { return dpr; }, get lensR() { return stage.lens.r; }, get settled() { return Math.abs(scrollU() - u) < 0.004; } };
+  window.__world = { jump(v, time = 3, lx, ly) { clock = time; if (lx != null) { lens.held = true; lens.over = true; lens.tx = lx; lens.ty = ly; } frame(performance.now(), true, v); }, info: renderer.info, get dpr() { return dpr; }, get lensR() { return stage.lens.r; }, get settled() { return !hop && Math.abs(scrollU() - u) < 0.004; } };
 }
 
 document.querySelectorAll('[data-goto]').forEach((el) => el.addEventListener('click', (e) => {
   const ch = chapters.find((x) => x.dataset.chapter === el.dataset.goto); if (!ch) return; e.preventDefault();
-  scrollTo({ top: ch.offsetTop + ch.offsetHeight * (el.dataset.goto === '0' ? 0 : 0.42), behavior: reduced ? 'auto' : 'smooth' });
+  travel?.(); scrollTo({ top: ch.offsetTop + (body.classList.contains('no-webgl') ? 0 : ch.offsetHeight * 0.3), behavior: 'instant' });
 }));
 try { start(); } catch (err) { console.error('3D world unavailable:', err); body.classList.add('no-webgl'); ready(); }

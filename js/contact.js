@@ -30,6 +30,7 @@ function setFieldError(groupId, errId, message) {
   const err = document.getElementById(errId);
   if (!group || !err) return;
   group.classList.add('has-error');
+  group.querySelector('input, textarea')?.setAttribute('aria-invalid', 'true');
   err.textContent = message;
   // re-trigger the entrance animation
   err.style.animation = 'none';
@@ -39,7 +40,9 @@ function setFieldError(groupId, errId, message) {
 
 function clearFieldError(groupId) {
   const group = document.getElementById(groupId);
-  if (group) group.classList.remove('has-error');
+  if (!group) return;
+  group.classList.remove('has-error');
+  group.querySelector('input, textarea')?.removeAttribute('aria-invalid');
 }
 
 function validateForm() {
@@ -109,6 +112,14 @@ function highlightForm() {
   if (firstInput) setTimeout(() => firstInput.focus(), 600);
 }
 
+/* what the form is really doing: sending | error | '' (the success panel replaces the form) */
+function setStatus(state, text) {
+  const el = document.getElementById('form-status');
+  if (!el) return;
+  el.dataset.state = state;
+  el.textContent = text || '';
+}
+
 (function initContact() {
   const form = document.getElementById('contact-form');
   const submitBtn = document.getElementById('btn-submit');
@@ -122,24 +133,28 @@ function highlightForm() {
     el.addEventListener('input', () => {
       const groupId = el.closest('.input-group')?.id;
       if (groupId) clearFieldError(groupId);
+      if (document.getElementById('form-status')?.dataset.state === 'error') setStatus('');
     });
   });
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
-    if (!validateForm()) return;
+    if (!validateForm()) {
+      form.querySelector('[aria-invalid]')?.focus();
+      return;
+    }
 
     submitBtn.disabled = true;
-    submitBtn.textContent = MSGS().btn_sending;
+    setStatus('sending', MSGS().btn_sending);
 
     try {
       await sendEmail();
+      setStatus('');
       showSuccess(form);
     } catch (err) {
       console.error('EmailJS error:', err);
       submitBtn.disabled = false;
-      submitBtn.textContent = MSGS().form_submit;
-      alert(MSGS().btn_send_error);
+      setStatus('error', MSGS().btn_send_error);
     }
   });
 
