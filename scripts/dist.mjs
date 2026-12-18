@@ -2,7 +2,7 @@
    css/js/image URL with a content hash, because the server caches them for a year. */
 import fs from 'node:fs'; import path from 'node:path'; import { createHash } from 'node:crypto'; import { transform } from 'esbuild';
 const ROOT = path.resolve(import.meta.dirname, '..'), OUT = path.join(ROOT, 'dist');
-const pages = ['index.html', 'products.html', 'privacy.html', 'terms.html', 'about.html'];
+const pages = ['index.html', 'products.html', 'privacy.html', 'terms.html', 'about.html', 'en.html'];
 fs.rmSync(OUT, { recursive: true, force: true }); fs.mkdirSync(OUT);
 for (const d of ['assets', 'css', 'js']) fs.cpSync(path.join(ROOT, d), path.join(OUT, d), { recursive: true, filter: (s) => !/product\d\.png$/.test(s) });
 for (const f of ['robots.txt', 'sitemap.xml', 'llms.txt', 'indexnow.txt']) if (fs.existsSync(path.join(ROOT, f))) fs.copyFileSync(path.join(ROOT, f), path.join(OUT, f));

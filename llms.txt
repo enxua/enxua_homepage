@@ -2,19 +2,63 @@
 
 > 엔슈아(ENXUA)는 충청남도 아산시에 있는 AI 기반 디지털 전환(DX)·스마트 제조 솔루션 기업입니다. ENXUA is a Korean company building AI-driven digital transformation and smart manufacturing solutions.
 
-- 회사명: 엔슈아 (ENXUA)
-- 사업 분야: AI, DX, Smart Manufacturing
+- 회사명: 엔슈아 (영문 ENXUA, 같은 회사)
+- 사업 분야: AI, 디지털 전환(DX), 스마트 제조(Smart Manufacturing)
 - 주소: 충청남도 아산시 탕정면 선문로 221번길 70 선문대학교 산학협력관 312A호
+- 공식 홈페이지: https://enxua.com/
 - 문의: https://enxua.com/#cta (홈페이지 문의 양식)
 
 ## 주요 개발 제품
 
-- AI 응용 워크플로 자동화 기술: 비전공자도 제조 프로세스를 운용할 수 있는 사용자 중심의 제조 자동화
-- 허브 어셈블리 리어 휠 불량 검출 설비: 자동차 부품용 제품을 모터 동작으로 검사해 정상/불량 판별
-- 한의원 조제·환자 관리 프로그램: 기존 프로그램의 최신 환경 이전과 개선
+- [AI 응용 워크플로 자동화 기술](https://enxua.com/products.html#product-1): 비전공자도 전문 지식 없이 제조 프로세스에 쉽게 접근하고 운용할 수 있는 사용자 중심의 제조 자동화 기술입니다. (Workflow Automation, MCP Integration, AI Dashboard)
+- [허브 어셈블리 리어 휠 불량 검출 설비](https://enxua.com/products.html#product-2): 자동차 부품에 투입되는 허브 어셈블리 리어 휠 제품을 모터 동작으로 검사해 정상품과 불량품을 판별하는 설비입니다. (Motor-driven Test, OK / NG Detection, Inspection UI)
+- [한의원 조제·환자 관리 프로그램](https://enxua.com/products.html#product-3): 작성된 지 오래된 한의원 조제·환자 관리 프로그램을 최신 환경으로 이전하고 문제점을 개선한 프로젝트입니다. (Legacy Migration, Order / Dispensing, Patient Management)
+
+## 자주 묻는 질문
+
+### 엔슈아(ENXUA)는 어떤 회사인가요?
+
+엔슈아는 AI 기반 디지털 전환(DX)과 스마트 제조 솔루션을 만드는 기업입니다. 복잡한 아날로그 공정을 지능형 디지털 워크플로우로 바꾸는 일을 합니다.
+
+### 엔슈아와 ENXUA는 같은 회사인가요?
+
+네. 엔슈아는 한글 이름이고 ENXUA는 영문 이름입니다. 공식 홈페이지는 enxua.com입니다.
+
+### 엔슈아는 어디에 있나요?
+
+충청남도 아산시 탕정면 선문로 221번길 70 선문대학교 산학협력관 312A호에 있습니다.
+
+### 엔슈아는 어떤 제품을 개발했나요?
+
+AI 응용 워크플로 자동화 기술, 자동차 부품용 허브 어셈블리 리어 휠 불량 검출 설비, 한의원 조제·환자 관리 프로그램을 개발했습니다.
+
+### AI 워크플로 자동화 기술은 무엇인가요?
+
+비전공자도 전문 지식 없이 제조 프로세스를 운용할 수 있게 하는 제조 자동화 기술입니다. 워크플로 자동화, MCP 연동, AI 대시보드로 구성됩니다.
+
+### 불량 검출 설비는 무엇을 검사하나요?
+
+자동차 부품에 들어가는 허브 어셈블리 리어 휠을 검사합니다. 제품을 모터로 움직여 정상품(OK)과 불량품(NG)을 판별합니다.
+
+### 오래된 업무용 프로그램을 개선한 사례가 있나요?
+
+네. 오래된 한의원 조제·환자 관리 프로그램을 최신 환경으로 이전하고 문제점을 개선했습니다.
+
+### 프로젝트 문의는 어떻게 하나요?
+
+홈페이지(enxua.com)의 문의하기 양식으로 접수할 수 있습니다.
+
+## In English
+
+ENXUA (엔슈아) is based at Sun Moon University in Asan, South Korea. It develops manufacturing process automation, defect-inspection equipment and business software.
+
+- [AI workflow automation technology](https://enxua.com/products.html#product-1): User-centred manufacturing automation that lets people without a technical background access and run manufacturing processes.
+- [Rear-wheel hub assembly defect-inspection equipment](https://enxua.com/products.html#product-2): Inspection equipment that drives automotive rear-wheel hub assemblies with a motor and sorts them into good (OK) and defective (NG) parts.
+- [Dispensing and patient management software for Korean medicine clinics](https://enxua.com/products.html#product-3): A project that migrated an ageing dispensing and patient management program for Korean medicine clinics to a current environment and fixed its problems.
 
 ## Pages
 
 - [홈](https://enxua.com/): 회사와 솔루션 개요
 - [회사 소개](https://enxua.com/about.html): 기업 정보, 사업 분야, 자주 묻는 질문
+- [About ENXUA (English)](https://enxua.com/en.html): company facts, products and FAQ in English
 - [주요 개발 제품](https://enxua.com/products.html): 개발 제품 상세
