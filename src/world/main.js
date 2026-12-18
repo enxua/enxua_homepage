@@ -175,11 +175,15 @@ function start() {
     if (coarse ? t - lens.last < 4 : lens.held) show = show && (coarse || lens.over);
     else { lens.tx = W * (mobile ? 0.5 : 0.66) + Math.sin(t * 0.5) * W * (mobile ? 0.2 : 0.13); lens.ty = H * (mobile ? 0.3 : 0.5) + Math.sin(t * 0.83) * H * 0.13; }
     const f = forced ? 1 : 1 - Math.exp(-9 * dt); lens.x += (lens.tx - lens.x) * f; lens.y += (lens.ty - lens.y) * f;
-    lens.r += ((show ? Math.min(W, H) * (mobile ? 0.19 : 0.17) : 0) - lens.r) * (forced ? 1 : 1 - Math.exp(-7 * dt)); Object.assign(stage.lens, { x: lens.x, y: lens.y, r: lens.r });
+    lens.r += ((show ? Math.min(W, H) * (mobile ? (u > 4.95 ? 0.11 : 0.135) : 0.17) : 0) - lens.r) * (forced ? 1 : 1 - Math.exp(-7 * dt)); Object.assign(stage.lens, { x: lens.x, y: lens.y, r: lens.r });
     if (unseen && u < 1) { const q = unseen.getBoundingClientRect(); unseen.style.setProperty('--lx', `${lens.x - q.left}px`); unseen.style.setProperty('--ly', `${lens.y - q.top}px`); unseen.style.setProperty('--lr', `${lens.r}px`); }
 
     /* pins over islands during the vision chapter */
-    if (u > 4.9 && u < 6.2) pins.forEach((el) => { const n = el.dataset.pin, v = tmp.position.set(P[n][0], P[n][1] + (n === 'globe' ? 10.5 : 6.5), P[n][2]).project(camera); el.style.transform = `translate(${((v.x * 0.5 + 0.5) * W).toFixed(1)}px, ${((0.5 - v.y * 0.5) * H).toFixed(1)}px) translate(-50%, -100%)`; });
+    if (u > 4.9 && u < 6.2) pins.forEach((el) => { const n = el.dataset.pin, v = tmp.position.set(P[n][0], P[n][1] + (n === 'globe' ? 10.5 : 6.5), P[n][2]).project(camera);
+      /* keep the whole tag on screen, its stem still on the island; fade it once the island is too far out */
+      const half = el.offsetWidth / 2, at = (v.x * 0.5 + 0.5) * W, x = Math.max(half + 8, Math.min(W - half - 8, at)), off = at - x;
+      el.style.opacity = (1 - smooth(half * 0.4, half * 0.8, Math.abs(off))).toFixed(2); el.style.setProperty('--tip', `${off.toFixed(1)}px`);
+      el.style.transform = `translate(${x.toFixed(1)}px, ${((0.5 - v.y * 0.5) * H).toFixed(1)}px) translate(-50%, -100%)`; });
 
     /* chrome follows the light */
     const dark = u > 2.86 && u < 4.9 ? 'dark' : u > 6.12 ? 'dark' : 'light'; if (dark !== tone) { tone = dark; body.dataset.tone = dark; window.dispatchEvent(new Event('world:tone')); }

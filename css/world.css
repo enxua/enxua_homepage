@@ -188,7 +188,7 @@
 .pins { position: absolute; inset: 0; opacity: 0; transition: opacity 0.5s; pointer-events: none; }
 .chapter--vision[data-on] .pins { opacity: 1; }
 .pin { position: absolute; left: 0; top: 0; padding: 9px 15px; border-radius: 99px; background: #050419; color: #fff; font-size: 14px; font-weight: 600; line-height: 1; white-space: nowrap; }
-.pin::after { content: ""; position: absolute; left: 50%; top: 100%; width: 1.5px; height: 26px; background: #050419; }
+.pin::after { content: ""; position: absolute; left: calc(50% + var(--tip, 0px)); top: 100%; width: 1.5px; height: 26px; background: #050419; }
 
 /* ---------- FAQ ---------- */
 .home .faq {
