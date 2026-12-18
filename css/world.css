@@ -288,13 +288,11 @@ html:not(:lang(ko)) .chapter__title { font-size: clamp(30px, 3.3vw, 56px); }
   .tile__desc { margin-top: 2px; font-size: 13px; line-height: 1.4; }
   .pin { padding: 7px 11px; font-size: 12px; }
   .pin::after { height: 14px; }
-  .about-bento__fit { gap: 12px; padding: 80px 14px 14px; }
+  .about-bento__fit { position: static; display: flex; flex-direction: column; gap: 12px; min-height: 0; padding: 88px 14px 40px; }
   .about-bento__title { padding: 0 6px; font-size: clamp(22px, 6vw, 30px); }
-  /* swipe sideways; the next card peeks in */
-  .scene-row { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 84%; gap: 10px; margin: 0 -14px; padding: 0 14px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 14px; scrollbar-width: none; }
-  .scene-row::-webkit-scrollbar { display: none; }
-  .scene-card { scroll-snap-align: start; padding: 8px; }
-  .scene-card > img { min-height: 60px; padding: 8px 8px 12px; }
+  .scene-row { display: flex; flex-direction: column; gap: 12px; }
+  .scene-card { padding: 8px; }
+  .scene-card > img { flex: none; height: auto; min-height: 0; padding: 14px 10px 18px; }
   .scene-card__text { padding: 15px 16px; }
   .scene-card p { font-size: 15px; }
   .showcase { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: 8px; padding: 8px; }
@@ -308,9 +306,6 @@ html:not(:lang(ko)) .chapter__title { font-size: clamp(30px, 3.3vw, 56px); }
 /* short or very narrow phones: tile names only, so the title clears the header */
 @media (max-width: 820px) and (max-height: 740px), (max-width: 359px) {
   .tile { flex-direction: row; align-items: center; gap: 10px; }
-  .about-bento__fit { gap: 9px; }
-  .showcase__shot { height: 52px; }
-  .showcase__item > span:last-child { -webkit-line-clamp: 2; }
   .tile strong { margin: 0; }
   .tile__desc { display: none; }
 }
