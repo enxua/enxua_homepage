@@ -251,11 +251,9 @@ html:not(:lang(ko)) .chapter__title { font-size: clamp(30px, 3.3vw, 56px); }
   .tile__desc { font-size: 14px; line-height: 1.4; }
 }
 @media (max-width: 820px) {
-  .home .header { --header-gap: 10px; left: 10px; right: 10px; flex-wrap: wrap; row-gap: 0; padding-bottom: 6px; }
+  .home .header { --header-gap: 10px; left: 10px; right: 10px; }
   .home .header__logo, .home .header__actions, .home .header__burger { height: 54px; align-items: center; }
-  .scenes { order: 4; width: 100%; margin: 0 0 0 -6px; width: calc(100% + 6px); }
-  .scenes__btn { flex: 1 1 auto; justify-content: center; height: 44px; padding: 0 6px; background: rgba(5, 4, 25, 0.05); font-size: 14px; }
-  .header--white .scenes__btn { background: rgba(255, 255, 255, 0.08); }
+  .scenes { display: none; }
   .header.is-open .header__nav { display: flex; }
   .header__link--contact { display: block; }
   .world__veil { background: linear-gradient(0deg, rgba(var(--veil), 0.96) 14%, rgba(var(--veil), 0.78) 36%, rgba(var(--veil), 0) 56%); }
@@ -280,12 +278,12 @@ html:not(:lang(ko)) .chapter__title { font-size: clamp(30px, 3.3vw, 56px); }
   .tile__desc { margin-top: 2px; font-size: 13px; line-height: 1.4; }
   .pin { padding: 7px 11px; font-size: 12px; }
   .pin::after { height: 14px; }
-  .about-bento { padding: 140px 14px 80px; }
+  .about-bento { padding: 96px 14px 80px; }
   .about-bento__grid { gap: 10px; }
   .card, .card--title, .card--q1 { grid-column: 1 / -1; border-radius: 24px; }
   .card--title { min-height: 240px; font-size: clamp(36px, 11vw, 60px); }
   .card p { font-size: 16px; }
-  .home .cta-section { padding: 150px var(--gut) 60px; }
+  .home .cta-section { padding: 110px var(--gut) 60px; }
 }
 /* short or very narrow phones: tile names only, so the title clears the header */
 @media (max-width: 820px) and (max-height: 740px), (max-width: 359px) {
