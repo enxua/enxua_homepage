@@ -44,7 +44,7 @@
 (function headerTheme() {
   const header = document.querySelector('.header');
   if (!header) return;
-  const darks = ['.cta-section', '.footer']
+  const darks = ['.footer']
     .map((s) => document.querySelector(s))
     .filter(Boolean);
 
