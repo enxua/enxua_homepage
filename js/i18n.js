@@ -746,6 +746,19 @@ Object.assign(translations['zh-TW'], {
   prod3_desc: '將年代久遠的舊程式遷移至最新環境，並改善其既有問題。',
 });
 
+/* hero scroll hint */
+Object.entries({
+  'en': 'Scroll down to explore',
+  'ko': '아래로 스크롤해 둘러보세요',
+  'es': 'Desliza hacia abajo para explorar',
+  'fr': 'Faites défiler pour explorer',
+  'it': 'Scorri verso il basso per esplorare',
+  'pt': 'Role para baixo para explorar',
+  'ja': '下にスクロールしてご覧ください',
+  'zh-CN': '向下滚动，开始探索',
+  'zh-TW': '向下捲動，開始探索',
+}).forEach(([lang, text]) => { translations[lang].scroll_hint = text; });
+
 /* ============================================================
    Language switcher
    priority: saved choice (localStorage) → system language → en
