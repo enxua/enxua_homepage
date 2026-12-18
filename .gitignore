@@ -11,3 +11,6 @@ desktop.ini
 
 # build tooling
 node_modules/
+
+# Higgsfield draft film, local only until approved
+film-preview/

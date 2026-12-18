@@ -199,7 +199,7 @@ function start() {
   frame(performance.now(), true);
   canvas.classList.add('is-ready'); ready();
   const loop = (n) => { frame(n); requestAnimationFrame(loop); }; requestAnimationFrame(loop);
-  window.__world = { jump(v, time = 3, lx, ly) { clock = time; if (lx != null) { lens.held = true; lens.over = true; lens.tx = lx; lens.ty = ly; } frame(performance.now(), true, v); }, info: renderer.info, get dpr() { return dpr; }, get settled() { return Math.abs(scrollU() - u) < 0.004; } };
+  window.__world = { jump(v, time = 3, lx, ly) { clock = time; if (lx != null) { lens.held = true; lens.over = true; lens.tx = lx; lens.ty = ly; } frame(performance.now(), true, v); }, info: renderer.info, get dpr() { return dpr; }, get lensR() { return stage.lens.r; }, get settled() { return Math.abs(scrollU() - u) < 0.004; } };
 }
 
 document.querySelectorAll('[data-goto]').forEach((el) => el.addEventListener('click', (e) => {
