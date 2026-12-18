@@ -203,20 +203,17 @@ html:not(:lang(ko)) .chapter__title { font-size: clamp(30px, 3.3vw, 56px); }
 }
 /* everything fits one screen, and stays put for the extra 20svh (which hides the day-to-night change behind it) */
 .about-bento__fit { position: sticky; top: 0; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 14px; min-height: 100svh; padding: 92px var(--gut) 20px; }
-.about-bento__title { font-size: clamp(32px, min(4vw, 7svh), 76px); font-weight: 780; line-height: 1.1; letter-spacing: -0.045em; text-wrap: balance; }
-.scene-row { display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 14px; min-height: 0; }
-/* a still of the 3D world on top; the words sit on a solid plate that overlaps it a little */
+.about-bento__title { font-size: clamp(24px, 2.2vw, 40px); font-weight: 750; line-height: 1.1; letter-spacing: -0.045em; text-wrap: balance; }
+.scene-row { display: grid; grid-template-columns: 1.45fr 1fr 1fr; gap: 14px; min-height: 0; }
+/* the whole scene is always visible: the still is cut out on the card colour and scaled to fit */
 .scene-card { display: flex; flex-direction: column; padding: 10px; border-radius: 26px; overflow: hidden; }
-.scene-card > img { flex: 1 1 0; width: calc(100% + 20px); min-height: 88px; margin: -10px -10px -26px; object-fit: cover; -webkit-mask-image: linear-gradient(#000 calc(100% - 26px), transparent); mask-image: linear-gradient(#000 calc(100% - 26px), transparent); transition: scale 1.2s var(--ease-default); }
-.scene-card:hover > img { scale: 1.05; }
-.scene-card--1 { background: #d3dfea; }
-.scene-card--1 > img { object-position: 50% 58%; }
-.scene-card--2 { background: #e9eef3; }
-.scene-card--2 > img { object-position: 50% 46%; }
-.scene-card--3 { background: #061238; }
-.scene-card--3 > img { object-position: 50% 24%; }
+.scene-card > img { flex: 1 1 0; width: 100%; min-height: 80px; padding: 12px 12px 20px; object-fit: contain; transition: scale 1s var(--ease-default); }
+.scene-card:hover > img { scale: 1.03; }
+.scene-card--1 { background: #c8dae8; }
+.scene-card--2 { background: #ebddcd; }
+.scene-card--3 { background: #010c3e; }
 .scene-card__text { position: relative; padding: 18px 20px; border-radius: 18px; background: var(--card); }
-.scene-card--3 .scene-card__text { background: #0b1440; color: #fff; }
+.scene-card--3 .scene-card__text { background: #16245e; color: #fff; }
 .scene-card h3 { font-size: clamp(18px, 1.4vw, 25px); font-weight: 700; line-height: 1.3; letter-spacing: -0.025em; text-wrap: balance; }
 .scene-card p { margin-top: 6px; font-size: clamp(15px, 1.05vw, 18px); line-height: 1.55; color: #3d4158; }
 .scene-card--3 p { color: #ccd5f2; }
@@ -292,12 +289,12 @@ html:not(:lang(ko)) .chapter__title { font-size: clamp(30px, 3.3vw, 56px); }
   .pin { padding: 7px 11px; font-size: 12px; }
   .pin::after { height: 14px; }
   .about-bento__fit { gap: 12px; padding: 80px 14px 14px; }
-  .about-bento__title { padding: 0 6px; font-size: clamp(27px, 8.2vw, 44px); }
+  .about-bento__title { padding: 0 6px; font-size: clamp(22px, 6vw, 30px); }
   /* swipe sideways; the next card peeks in */
   .scene-row { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 84%; gap: 10px; margin: 0 -14px; padding: 0 14px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 14px; scrollbar-width: none; }
   .scene-row::-webkit-scrollbar { display: none; }
   .scene-card { scroll-snap-align: start; padding: 8px; }
-  .scene-card > img { width: calc(100% + 16px); min-height: 84px; margin: -8px -8px -24px; }
+  .scene-card > img { min-height: 60px; padding: 8px 8px 12px; }
   .scene-card__text { padding: 15px 16px; }
   .scene-card p { font-size: 15px; }
   .showcase { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: 8px; padding: 8px; }
