@@ -69,7 +69,7 @@ function start() {
   const gl = renderer.getContext(), dbg = gl.getExtension('WEBGL_debug_renderer_info'), gpu = String(gl.getParameter(dbg ? dbg.UNMASKED_RENDERER_WEBGL : gl.RENDERER));
   if (/swiftshader|llvmpipe|softpipe|software|basic render/i.test(gpu)) { renderer.dispose(); throw new Error(`software rendering (${gpu})`); }
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-  const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(22, 1, 2, 420);
+  const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(22, 1, 2, 900);
   const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; pm.dispose();
 
   const sky = { top: { value: c(0xffffff) }, bot: { value: c(0xffffff) }, night: { value: 0 }, h: { value: 1 } };
@@ -166,7 +166,7 @@ function start() {
     const wide = W / H, over = u < 0.9 || u > 4.95;
     if (wide < 1.5) pos.sub(look).multiplyScalar(Math.min(mobile ? (u > 4.95 ? 2.35 : over ? 1.75 : 1.5) : 1.3, 1.5 / wide)).add(look);
     /* contact: stand back far enough for every island to fit inside the window beside (above, on phones) the form */
-    const back = smooth(6.05, 6.4, u); if (back) { pos.sub(look); pos.y *= 1 + back * (mobile ? 0.9 : 0.45); pos.multiplyScalar(1 + back * (mobile ? 0.35 : 0.95)).add(look); }
+    const back = smooth(6.05, 6.4, u); if (back) { pos.sub(look); pos.y *= 1 + back * (mobile ? 0.9 : 0.45); pos.multiplyScalar(1 + back * (mobile ? 0.5 : 1.3)).add(look); }
     /* the text sits on its own card there, so lift the veil and light the islands up */
     if (veil) veil.style.opacity = 1 - back; sun.intensity *= 1 + 1.3 * back; hemi.intensity *= 1 + 1.6 * back;
     const reach = pos.distanceTo(look);

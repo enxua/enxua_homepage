@@ -16,11 +16,15 @@
   <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" /></noscript>
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet" /></noscript>
   <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/world.css" />
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://enxua.com/#organization","name":"ENXUA","alternateName":["엔슈아","ENXUA Corporation"],"url":"https://enxua.com/","logo":{"@type":"ImageObject","url":"https://enxua.com/assets/logo-512.png","width":512,"height":512},"image":"https://enxua.com/assets/og.jpg","description":"엔슈아(ENXUA)는 AI 기반 디지털 전환(DX)과 스마트 제조 솔루션을 만드는 기업입니다. 제조 공정 자동화, 불량 검출 설비, 업무용 소프트웨어를 개발합니다.","slogan":"Discover The Unseen","address":{"@type":"PostalAddress","addressCountry":"KR","addressRegion":"충청남도","addressLocality":"아산시","streetAddress":"탕정면 선문로 221번길 70 선문대학교 산학협력관 312A호"},"areaServed":"KR","knowsAbout":["인공지능(AI)","디지털 전환(DX)","스마트 팩토리","스마트 제조","워크플로 자동화","불량 검출","Smart Manufacturing","Digital Transformation"],"contactPoint":{"@type":"ContactPoint","contactType":"customer support","url":"https://enxua.com/#cta","availableLanguage":["ko","en"]}},{"@type":"WebPage","@id":"https://enxua.com/products.html","url":"https://enxua.com/products.html","name":"주요 개발 제품","inLanguage":"ko","isPartOf":{"@id":"https://enxua.com/#website"},"about":{"@id":"https://enxua.com/#organization"},"mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"CreativeWork","name":"AI 응용 워크플로 자동화 기술","image":"https://enxua.com/assets/products/product1.webp","creator":{"@id":"https://enxua.com/#organization"}}},{"@type":"ListItem","position":2,"item":{"@type":"CreativeWork","name":"허브 어셈블리 리어 휠 불량 검출 설비","image":"https://enxua.com/assets/products/product2.webp","creator":{"@id":"https://enxua.com/#organization"}}},{"@type":"ListItem","position":3,"item":{"@type":"CreativeWork","name":"한의원 조제·환자 관리 프로그램","image":"https://enxua.com/assets/products/product3.webp","creator":{"@id":"https://enxua.com/#organization"}}}]}}]}</script>
 </head>
-<body class="is-loading legal-page">
+<body class="is-loading home home--products">
 
   <!-- ===== Loader ===== -->
   <div id="loader" class="loader" aria-hidden="true">
@@ -60,95 +64,55 @@
 
   <main class="page">
 
-    <!-- ===== Products intro ===== -->
-    <section class="products">
-      <div class="products__head">
-        <span class="standards__eyebrow">PRODUCTS</span>
-        <h1 class="products__title" data-i18n="products_title">주요 개발 제품</h1>
-        <p class="products__sub" data-i18n="products_sub">
-          현장에서 검증된 ENXUA의 기술로 만든 제품과 프로젝트
-        </p>
+    <section class="pd">
+      <!-- ===== Intro: the factory island and a way to each product ===== -->
+      <div class="pd-hero">
+        <div class="pd-hero__text">
+          <h1 data-i18n="products_title">주요 개발 제품</h1>
+          <p data-i18n="products_sub">현장에서 검증된 ENXUA의 기술로 만든 제품과 프로젝트</p>
+          <ul class="pd-index">
+            <li><a href="#product-1"><span data-i18n="prod1_title">AI 응용 워크플로 자동화 기술</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a></li>
+            <li><a href="#product-2"><span data-i18n="prod2_title">허브 어셈블리 리어 휠 불량 검출 설비</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a></li>
+            <li><a href="#product-3"><span data-i18n="prod3_title">한의원 조제·환자 관리 프로그램 제작</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a></li>
+          </ul>
+        </div>
+        <img src="assets/about/products.webp" width="1400" height="976" fetchpriority="high" alt="" />
       </div>
 
-      <!-- ===== Product 1 ===== -->
-      <article class="product">
-        <div class="product__visual">
-          <div class="product__chrome"><span></span><span></span><span></span></div>
-          <img src="assets/products/product1.webp" width="1600" height="964" decoding="async" alt="AI 응용 워크플로 자동화 플랫폼 화면"
-               onerror="this.parentElement.classList.add('no-img')" />
-          <div class="product__ph">
-            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="10" width="52" height="36" rx="3"/><path d="M6 20h52M14 30h12M14 38h20" stroke-linecap="round"/><circle cx="44" cy="34" r="7"/><path d="m44 30 1.2 2.5 2.8.4-2 2 .5 2.7-2.5-1.3-2.5 1.3.5-2.7-2-2 2.8-.4z" fill="currentColor" stroke="none"/><path d="M24 54h16M32 46v8" stroke-linecap="round"/></svg>
+      <div class="pd-grid">
+        <article class="pd-card pd-card--1 reveal" id="product-1">
+          <div class="pd-card__shot"><img src="assets/products/product1.webp" width="1600" height="964" decoding="async" alt="AI 응용 워크플로 자동화 플랫폼 화면" /></div>
+          <div class="pd-card__text">
+            <h2 data-i18n="prod1_title">AI 응용 워크플로 자동화 기술</h2>
+            <p data-i18n="prod1_desc">비전공자도 전문 지식 없이 제조 프로세스에 쉽게 접근하고 운용할 수 있는 '사용자 중심의 지능형 제조 자동화 생태계'를 구축합니다.</p>
+            <ul class="pd-tags"><li>Workflow Automation</li><li>MCP Integration</li><li>AI Dashboard</li></ul>
           </div>
-        </div>
-        <div class="product__body">
-          <span class="product__num">PRODUCT 01</span>
-          <h2 data-i18n="prod1_title">AI 응용 워크플로 자동화 기술</h2>
-          <p data-i18n="prod1_desc">
-            비전공자도 전문 지식 없이 제조 프로세스에 쉽게 접근하고 운용할 수 있는
-            '사용자 중심의 지능형 제조 자동화 생태계'를 구축합니다.
-          </p>
-          <div class="product__tags">
-            <span>Workflow Automation</span>
-            <span>MCP Integration</span>
-            <span>AI Dashboard</span>
+        </article>
+        <article class="pd-card pd-card--2 reveal" id="product-2">
+          <div class="pd-card__shot"><img src="assets/products/product2.webp" width="929" height="929" decoding="async" loading="lazy" alt="허브 어셈블리 리어 휠 불량 검출 설비" /></div>
+          <div class="pd-card__text">
+            <h2 data-i18n="prod2_title">허브 어셈블리 리어 휠 불량 검출 설비</h2>
+            <p data-i18n="prod2_desc">자동차 부품에 투입되는 허브 어셈블리 리어 휠 제품을 모터 동작을 통해 정상품/불량품으로 판별하는 검사 설비입니다.</p>
+            <ul class="pd-tags"><li>Motor-driven Test</li><li>OK / NG Detection</li><li>Inspection UI</li></ul>
           </div>
-        </div>
-      </article>
-
-      <!-- ===== Product 2 ===== -->
-      <article class="product">
-        <div class="product__visual">
-          <div class="product__chrome"><span></span><span></span><span></span></div>
-          <img src="assets/products/product2.webp" width="929" height="929" decoding="async" loading="lazy" alt="허브 어셈블리 리어 휠 불량 검출 설비"
-               onerror="this.parentElement.classList.add('no-img')" />
-          <div class="product__ph">
-            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2"><rect x="10" y="8" width="44" height="26" rx="2"/><path d="M18 16h12M18 22h8" stroke-linecap="round"/><circle cx="44" cy="21" r="6"/><path d="m41 21 2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 34v6M14 40h36v6H14z"/><circle cx="32" cy="52" r="7"/><circle cx="32" cy="52" r="2.6" fill="currentColor" stroke="none"/></svg>
+        </article>
+        <article class="pd-card pd-card--3 reveal" id="product-3">
+          <div class="pd-card__shot"><img src="assets/products/product3.webp" width="983" height="758" decoding="async" loading="lazy" alt="한의원 조제·환자 관리 프로그램 화면" /></div>
+          <div class="pd-card__text">
+            <h2 data-i18n="prod3_title">한의원 조제·환자 관리 프로그램 제작</h2>
+            <p data-i18n="prod3_desc">작성된 지 오래된 프로그램을 최신 환경으로 마이그레이션하고 문제점을 개선하는 작업을 수행했습니다.</p>
+            <ul class="pd-tags"><li>Legacy Migration</li><li>Order / Dispensing</li><li>Patient Management</li></ul>
           </div>
-        </div>
-        <div class="product__body">
-          <span class="product__num">PRODUCT 02</span>
-          <h2 data-i18n="prod2_title">허브 어셈블리 리어 휠 불량 검출 설비</h2>
-          <p data-i18n="prod2_desc">
-            자동차 부품에 투입되는 허브 어셈블리 리어 휠 제품을 모터 동작을 통해
-            정상품/불량품으로 판별하는 검사 설비입니다.
-          </p>
-          <div class="product__tags">
-            <span>Motor-driven Test</span>
-            <span>OK / NG Detection</span>
-            <span>Inspection UI</span>
-          </div>
-        </div>
-      </article>
-
-      <!-- ===== Product 3 ===== -->
-      <article class="product">
-        <div class="product__visual">
-          <div class="product__chrome"><span></span><span></span><span></span></div>
-          <img src="assets/products/product3.webp" width="983" height="758" decoding="async" loading="lazy" alt="한의원 조제·환자 관리 프로그램 화면"
-               onerror="this.parentElement.classList.add('no-img')" />
-          <div class="product__ph">
-            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="48" height="48" rx="3"/><path d="M8 18h48M18 8v48" /><path d="M24 28h24M24 36h18M24 44h22" stroke-linecap="round"/><path d="M13 26v4M11 28h4M13 38v4M11 40h4" stroke-linecap="round"/></svg>
-          </div>
-        </div>
-        <div class="product__body">
-          <span class="product__num">PRODUCT 03</span>
-          <h2 data-i18n="prod3_title">한의원 조제·환자 관리 프로그램 제작</h2>
-          <p data-i18n="prod3_desc">
-            작성된 지 오래된 프로그램을 최신 환경으로 마이그레이션하고
-            문제점을 개선하는 작업을 수행했습니다.
-          </p>
-          <div class="product__tags">
-            <span>Legacy Migration</span>
-            <span>Order / Dispensing</span>
-            <span>Patient Management</span>
-          </div>
-        </div>
-      </article>
-
-      <!-- ===== bottom CTA ===== -->
-      <div class="products__cta">
-        <a href="index.html#cta" class="btn btn--dark btn--lg" data-i18n="menu_contact_cta">문의하기</a>
+        </article>
       </div>
+
+      <a href="index.html#cta" class="pd-cta reveal">
+        <span class="pd-cta__text">
+          <strong data-i18n="sec6_title">당신의 다음 DX 파트너,<br />ENXUA</strong>
+          <span data-i18n="sec6_sub">지금 연락하여 비즈니스의 미래를 디자인하세요.</span>
+        </span>
+        <span class="pd-cta__btn"><span data-i18n="menu_contact_cta">문의하기</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+      </a>
     </section>
 
     <!-- ===== Footer ===== -->
