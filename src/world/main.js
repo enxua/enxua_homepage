@@ -136,7 +136,7 @@ function start() {
 
   const pos = new THREE.Vector3(), look = new THREE.Vector3(), tmpC = c(0), marks = [...document.querySelectorAll('[data-scene]')], pins = [...document.querySelectorAll('[data-pin]')], unseen = document.querySelector('.hero__unseen');
   const solid = [...document.querySelectorAll('[data-solid]')];
-  const scenes = document.querySelector('.scenes'), HOP = 1;
+  const scenes = document.querySelector('.scenes'), veil = document.querySelector('.world__veil'), HOP = 1;
   let hop = null, ox = 0, oy = 0;
   /* remember the current shot and light; frame() blends from them to the new scene without passing the ones between */
   travel = () => { if (!reduced) hop = { t: 0, pos: camera.position.clone(), look: look.clone(), ox, oy, top: sky.top.value.clone(), bot: sky.bot.value.clone(), sun: sun.color.clone(), night: sky.night.value, si: sun.intensity, hemi: hemi.intensity, env: scene.environmentIntensity }; };
@@ -165,14 +165,18 @@ function start() {
     const dist = pos.distanceTo(look); if (!coarse && !reduced) { pos.x += mx * dist * 0.035; pos.y -= my * dist * 0.025; }
     const wide = W / H, over = u < 0.9 || u > 4.95;
     if (wide < 1.5) pos.sub(look).multiplyScalar(Math.min(mobile ? (u > 4.95 ? 2.35 : over ? 1.75 : 1.5) : 1.3, 1.5 / wide)).add(look);
+    /* contact: stand back far enough for every island to fit inside the window beside (above, on phones) the form */
+    const back = smooth(6.05, 6.4, u); if (back) { pos.sub(look); pos.y *= 1 + back * (mobile ? 0.9 : 0.45); pos.multiplyScalar(1 + back * (mobile ? 0.35 : 0.95)).add(look); }
+    /* the text sits on its own card there, so lift the veil and light the islands up */
+    if (veil) veil.style.opacity = 1 - back; sun.intensity *= 1 + 1.3 * back; hemi.intensity *= 1 + 1.6 * back;
     const reach = pos.distanceTo(look);
     if (hop) { const far = pos.distanceTo(hop.pos); pos.lerp(hop.pos, from); look.lerp(hop.look, from); pos.y += Math.sin(Math.PI * from) * far * 0.16; }
     camera.position.copy(pos); camera.lookAt(look); dome.position.copy(pos);
     const heroK = smooth(0.95, 0.4, u), endK = smooth(4.85, 5.2, u), side = 1 - Math.max(heroK, endK);
-    ox = mobile ? 0 : -W * (0.185 * side + 0.2 * heroK + 0.21 * endK * smooth(5.99, 5.8, u)); oy = mobile ? H * (u > 5.9 ? 0 : 0.17 - 0.045 * endK) : H * (0.05 * heroK - 0.02);
+    ox = mobile ? 0 : -W * (0.185 * side + 0.2 * heroK + 0.21 * endK * smooth(5.99, 5.8, u)) + (mobile ? 0 : W * 0.24 * back); oy = mobile ? H * (u > 5.9 ? 0.23 * back : 0.17 - 0.045 * endK) : H * (0.05 * heroK - 0.02 + 0.1 * back);
     if (hop) { ox = blend(ox, hop.ox); oy = blend(oy, hop.oy); }
     camera.setViewOffset(W, H, ox, oy, W, H); camera.updateMatrixWorld();
-    scene.fog.near = reach * 1.1; scene.fog.far = reach * 2.6 + 60;
+    scene.fog.near = reach * (1.1 + 0.5 * smooth(6.05, 6.4, u)); scene.fog.far = reach * 2.6 + 60;
 
     /* sun + a shadow frustum that tracks the subject */
     const ext = over ? 34 : 15, sc = sun.shadow.camera; sun.target.position.copy(look).setY(0); sun.position.copy(sun.target.position).add(tmp.position.set(-22, 38, 20)); sun.target.updateMatrixWorld();

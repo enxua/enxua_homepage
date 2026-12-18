@@ -87,7 +87,7 @@
           <h1 class="hero__title"><span class="hero__line" data-i18n="sec1_title_1">DISCOVER THE</span> <span class="hero__unseen" data-text="UNSEEN"><span data-i18n="sec1_title_2">UNSEEN</span></span></h1>
           <p class="hero__sub" data-i18n="sec1_sub">AI 기반의 완벽한 디지털 전환 솔루션, ENXUA</p>
         </div>
-        <a href="#flow" class="hero__scroll-hint" data-goto="1">
+        <a href="#flow" class="hero__scroll-hint scroll-hint" data-goto="1">
           <span data-i18n="scroll_hint">아래로 스크롤해 둘러보세요</span>
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
         </a>
@@ -102,6 +102,10 @@
           <h2 class="chapter__title" data-i18n="sec2_title">AI 기반의 완벽한 디지털 전환 솔루션</h2>
           <p class="chapter__sub" data-i18n="sec2_sub">아날로그의 복잡성을 넘어서 완벽한 디지털 코드의 세계로 안내합니다.</p>
         </div>
+        <a href="#factory" class="scroll-hint" data-goto="2">
+          <span data-i18n="scroll_hint">아래로 스크롤해 둘러보세요</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+        </a>
       </div>
     </section>
 
@@ -112,6 +116,10 @@
           <h2 class="chapter__title" data-i18n="sec3_title">복잡한 공정을 지능형 워크플로우로</h2>
           <p class="chapter__sub" data-i18n="sec3_sub">스마트 팩토리부터 비즈니스 자동화까지 최첨단 워크플로우를 제공합니다.</p>
         </div>
+        <a href="#data" class="scroll-hint" data-goto="3">
+          <span data-i18n="scroll_hint">아래로 스크롤해 둘러보세요</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+        </a>
       </div>
     </section>
 
@@ -122,6 +130,10 @@
           <h2 class="chapter__title" data-i18n="sec4_title">데이터에서 가치를, 기술에서 미래를</h2>
           <p class="chapter__sub" data-i18n="sec4_sub">사람과 인공지능이 결합하여 전례 없는 시너지를 생성합니다.</p>
         </div>
+        <a href="#global" class="scroll-hint" data-goto="4">
+          <span data-i18n="scroll_hint">아래로 스크롤해 둘러보세요</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+        </a>
       </div>
     </section>
 
@@ -132,6 +144,10 @@
           <h2 class="chapter__title" data-i18n="sec5_title">전 세계 어디서나 ENXUA의 지능형 엔진을 만나보세요</h2>
           <p class="chapter__sub" data-i18n="sec5_sub">글로벌 노드를 통한 클라우드 기반 인공지능 엣지 컴퓨팅을 지원합니다.</p>
         </div>
+        <a href="#vision" class="scroll-hint" data-goto="5">
+          <span data-i18n="scroll_hint">아래로 스크롤해 둘러보세요</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+        </a>
       </div>
     </section>
 
@@ -228,12 +244,11 @@
     <!-- ===== CTA + Contact ===== -->
     <section class="cta-section" id="cta" data-chapter="6">
       <div class="cta-section__grid">
-        <div class="cta-section__info">
-          <h2 class="reveal" data-i18n="sec6_title">당신의 다음 DX 파트너,<br />ENXUA</h2>
-          <p class="cta-section__sub reveal" data-i18n="sec6_sub">지금 연락하여 비즈니스의 미래를 디자인하세요.</p>
-          <div class="cta-section__actions reveal">
-            <button type="button" id="btn-contact-us" class="btn btn--light btn--lg" data-i18n="contact_us">문의하기</button>
-            <a href="products.html" class="btn btn--outline btn--lg" data-i18n="learn_more">주요 개발 제품</a>
+        <!-- a window onto the live 3D world behind the page -->
+        <div class="cta-window">
+          <div class="cta-window__text reveal">
+            <h2 data-i18n="sec6_title">당신의 다음 DX 파트너,<br />ENXUA</h2>
+            <p data-i18n="sec6_sub">지금 연락하여 비즈니스의 미래를 디자인하세요.</p>
           </div>
         </div>
 
@@ -262,7 +277,7 @@
             <span class="field-error" id="err-message">의견을 입력해 주세요.</span>
           </div>
 
-          <button type="submit" class="btn btn--light btn-submit" id="btn-submit" data-i18n="form_submit">문의 보내기</button>
+          <button type="submit" class="btn btn--dark btn-submit" id="btn-submit" data-i18n="form_submit">문의 보내기</button>
           <p class="form-status" id="form-status" role="status"></p>
 
           <div class="form-success hidden" id="form-success" role="status">
