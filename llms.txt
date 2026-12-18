@@ -1,0 +1,20 @@
+# ENXUA (엔슈아)
+
+> 엔슈아(ENXUA)는 충청남도 아산시에 있는 AI 기반 디지털 전환(DX)·스마트 제조 솔루션 기업입니다. ENXUA is a Korean company building AI-driven digital transformation and smart manufacturing solutions.
+
+- 회사명: 엔슈아 (ENXUA)
+- 사업 분야: AI, DX, Smart Manufacturing
+- 주소: 충청남도 아산시 탕정면 선문로 221번길 70 선문대학교 산학협력관 312A호
+- 문의: https://enxua.com/#cta (홈페이지 문의 양식)
+
+## 주요 개발 제품
+
+- AI 응용 워크플로 자동화 기술: 비전공자도 제조 프로세스를 운용할 수 있는 사용자 중심의 제조 자동화
+- 허브 어셈블리 리어 휠 불량 검출 설비: 자동차 부품용 제품을 모터 동작으로 검사해 정상/불량 판별
+- 한의원 조제·환자 관리 프로그램: 기존 프로그램의 최신 환경 이전과 개선
+
+## Pages
+
+- [홈](https://enxua.com/): 회사와 솔루션 개요
+- [회사 소개](https://enxua.com/about.html): 기업 정보, 사업 분야, 자주 묻는 질문
+- [주요 개발 제품](https://enxua.com/products.html): 개발 제품 상세

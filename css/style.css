@@ -1023,3 +1023,5 @@ body.is-leaving .hero__content {
 
 /* the logo is black; turn it white on the dark footer */
 .footer .logo-icon { filter: brightness(0) invert(1); }
+
+.legal__body a { text-decoration: underline; text-underline-offset: 3px; }
