@@ -21,12 +21,6 @@ function MSGS() {
   };
 }
 
-(function initEmailJS() {
-  if (typeof emailjs !== 'undefined') {
-    emailjs.init(EMAILJS_PUBLIC_KEY);
-  }
-})();
-
 function isValidEmail(v) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim());
 }
@@ -88,7 +82,7 @@ async function sendEmail() {
     phone: document.getElementById('cf-phone').value.trim(),
     message: document.getElementById('cf-message').value.trim(),
   };
-  await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, params);
+  await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, params, { publicKey: EMAILJS_PUBLIC_KEY });
   return true;
 }
 

@@ -6,6 +6,7 @@
   "scripts": {
     "land": "node src/world/build-land.mjs",
     "build": "esbuild src/world/main.js --bundle --minify --format=iife --target=es2020 --loader:.svg=text --outfile=js/world.js",
+    "dist": "npm run build && node scripts/dist.mjs",
     "watch": "npm run build -- --watch"
   },
   "devDependencies": {

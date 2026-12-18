@@ -869,6 +869,7 @@ body.is-leaving .hero__content {
 .product__visual img {
   display: block;
   width: 100%;
+  height: auto;
   aspect-ratio: 16 / 10;
   object-fit: contain;
   background: #fff;
@@ -1019,3 +1020,6 @@ body.is-leaving .hero__content {
   .footer__top, .footer__bottom { flex-direction: column; gap: var(--space-md); align-items: flex-start; }
   .footer__left { flex-direction: column; align-items: flex-start; gap: var(--space-md); }
 }
+
+/* the logo is black; turn it white on the dark footer */
+.footer .logo-icon { filter: brightness(0) invert(1); }
