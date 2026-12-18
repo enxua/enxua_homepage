@@ -2,16 +2,19 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>ENXUA | Discover The Unseen</title>
   <meta name="description" content="AI 기반 디지털 전환(DX) 전문 기업, ENXUA. 복잡한 공정을 지능형 워크플로우로 혁신하고 데이터에서 새로운 파괴적 가치를 창출합니다." />
   <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/world.css" />
+  <script src="js/world.js" defer onerror="document.body.classList.add('no-webgl'); window.__worldReady = true; window.dispatchEvent(new Event('world:ready'))"></script>
 </head>
-<body class="is-loading">
+<body class="is-loading home" data-tone="light">
 
   <!-- ===== Loader ===== -->
   <div id="loader" class="loader" aria-hidden="true">
@@ -28,6 +31,7 @@
     <nav class="header__nav">
       <a href="#vision" class="header__link" data-i18n="menu_vision">비전</a>
       <a href="#faq" class="header__link" data-i18n="menu_who">우리는?</a>
+      <a href="#cta" class="header__link header__link--contact" data-i18n="menu_contact_cta">문의하기</a>
     </nav>
     <div class="header__actions">
       <div class="lang-switch" id="lang-switch">
@@ -44,144 +48,138 @@
       </a>
       <a href="#cta" class="btn btn--dark" data-i18n="menu_contact_cta">문의하기</a>
     </div>
-    <button class="header__burger" aria-label="Menu">
+    <button type="button" class="header__burger" aria-label="Menu" aria-expanded="false">
       <span></span><span></span>
     </button>
   </header>
 
-  <!-- ===== Hero (fixed, sits behind scrolling content) ===== -->
-  <section class="hero" id="hero">
-    <canvas id="hero-canvas" class="hero__canvas"></canvas>
-    <div class="hero__content">
-      <h1 class="hero__title"><span data-i18n="sec1_title_1">DISCOVER THE</span><br /><span data-i18n="sec1_title_2">UNSEEN</span></h1>
-      <p class="hero__sub" data-i18n="sec1_sub">
-        AI 기반의 완벽한 디지털 전환 솔루션, ENXUA
-      </p>
-    </div>
-    <div class="hero__scroll-hint">
-      <span>SCROLL TO EXPLORE</span>
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
-    </div>
-  </section>
+  <!-- ===== 3D world (fixed, sits behind scrolling content) =====
+       source: src/world, built into js/world.js -->
+  <div class="world" aria-hidden="true">
+    <canvas id="world-canvas" class="world__canvas"></canvas>
+    <div class="world__veil"></div>
+  </div>
+
+  <nav class="rail" aria-label="ENXUA">
+    <button type="button" data-goto="1" data-rail="1"><i></i><span data-i18n="menu_core">정체성</span></button>
+    <button type="button" data-goto="2" data-rail="2"><i></i><span data-i18n="menu_solutions">효율성</span></button>
+    <button type="button" data-goto="3" data-rail="3"><i></i><span data-i18n="menu_impact">가치</span></button>
+    <button type="button" data-goto="4" data-rail="4"><i></i><span data-i18n="menu_global">연결</span></button>
+    <button type="button" data-goto="5" data-rail="5"><i></i><span data-i18n="menu_vision">비전</span></button>
+  </nav>
 
   <main class="page">
 
-    <!-- spacer: lets the hero breathe before the flow steps engage -->
-    <div class="hero-spacer"></div>
-
-    <!-- ===== Flow (scroll-driven accordion, bottom-left like the original) ===== -->
-    <section class="flow" id="flow">
-      <div class="flow__wrapper">
-        <div class="flow__steps" id="flow-steps">
-
-          <article class="flow__step" data-step="0">
-            <div class="flow__header">
-              <div class="flow__number"><span>01</span></div>
-              <h3 class="flow__title" data-i18n="sec2_title">AI 기반의 완벽한 디지털 전환 솔루션</h3>
-            </div>
-            <div class="flow__body">
-              <div class="flow__body-inner">
-                <div class="flow__track"><div class="flow__track-bar"><div class="flow__track-fill"></div></div></div>
-                <p class="flow__description" data-i18n="sec2_sub">
-                  아날로그의 복잡성을 넘어서 완벽한 디지털 코드의 세계로 안내합니다.
-                </p>
-              </div>
-            </div>
-          </article>
-
-          <article class="flow__step" data-step="1">
-            <div class="flow__header">
-              <div class="flow__number"><span>02</span></div>
-              <h3 class="flow__title" data-i18n="sec3_title">복잡한 공정을 지능형 워크플로우로</h3>
-            </div>
-            <div class="flow__body">
-              <div class="flow__body-inner">
-                <div class="flow__track"><div class="flow__track-bar"><div class="flow__track-fill"></div></div></div>
-                <p class="flow__description" data-i18n="sec3_sub">
-                  스마트 팩토리부터 비즈니스 자동화까지 최첨단 워크플로우를 제공합니다.
-                </p>
-              </div>
-            </div>
-          </article>
-
-          <article class="flow__step" data-step="2">
-            <div class="flow__header">
-              <div class="flow__number"><span>03</span></div>
-              <h3 class="flow__title" data-i18n="sec4_title">데이터에서 가치를, 기술에서 미래를</h3>
-            </div>
-            <div class="flow__body">
-              <div class="flow__body-inner">
-                <div class="flow__track"><div class="flow__track-bar"><div class="flow__track-fill"></div></div></div>
-                <p class="flow__description" data-i18n="sec4_sub">
-                  사람과 인공지능이 결합하여 전례 없는 시너지를 생성합니다.
-                </p>
-              </div>
-            </div>
-          </article>
-
-          <article class="flow__step" data-step="3">
-            <div class="flow__header">
-              <div class="flow__number"><span>04</span></div>
-              <h3 class="flow__title" data-i18n="sec5_title">전 세계 어디서나 ENXUA의 지능형 엔진을 만나보세요</h3>
-            </div>
-            <div class="flow__body">
-              <div class="flow__body-inner">
-                <div class="flow__track"><div class="flow__track-bar"><div class="flow__track-fill"></div></div></div>
-                <p class="flow__description" data-i18n="sec5_sub">
-                  글로벌 노드를 통한 클라우드 기반 인공지능 엣지 컴퓨팅을 지원합니다.
-                </p>
-              </div>
-            </div>
-          </article>
-
+    <!-- ===== Hero ===== -->
+    <section class="chapter chapter--hero hero" data-chapter="0" id="hero">
+      <div class="chapter__stick">
+        <div class="hero__content">
+          <h1 class="hero__title"><span class="hero__line" data-i18n="sec1_title_1">DISCOVER THE</span> <span class="hero__unseen" data-text="UNSEEN"><span data-i18n="sec1_title_2">UNSEEN</span></span></h1>
+          <p class="hero__sub" data-i18n="sec1_sub">AI 기반의 완벽한 디지털 전환 솔루션, ENXUA</p>
+        </div>
+        <div class="hero__scroll-hint">
+          <span>SCROLL TO EXPLORE</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
         </div>
       </div>
     </section>
 
-    <!-- ===== Vision (features: 400vh scroll-driven, like the original) ===== -->
-    <section class="features" id="vision">
-      <div class="features__sticky">
-        <h2 class="features__title" data-i18n="vision_title">디지털 생태계의<br />새로운 지평을 열다</h2>
-        <div class="features__grid" id="features-grid">
+    <!-- ===== Journey: one camera, four dioramas ===== -->
+    <section class="chapter" data-chapter="1" id="flow">
+      <div class="chapter__stick">
+        <div class="chapter__copy">
+          <span class="chapter__num">01</span>
+          <h2 class="chapter__title" data-i18n="sec2_title">AI 기반의 완벽한 디지털 전환 솔루션</h2>
+          <p class="chapter__sub" data-i18n="sec2_sub">아날로그의 복잡성을 넘어서 완벽한 디지털 코드의 세계로 안내합니다.</p>
+        </div>
+      </div>
+    </section>
 
-          <article class="feature-item">
-            <div class="feature-item__content">
-              <img src="assets/icons/identity.svg" width="96" height="96" alt="" />
-              <h3 data-i18n="menu_core">정체성</h3>
-              <p data-i18n="core_desc">완벽한 디지털 코드 영역으로의 전환을 이끄는 엔터프라이즈 AI 기업입니다.</p>
-            </div>
-          </article>
+    <section class="chapter" data-chapter="2" id="factory">
+      <div class="chapter__stick">
+        <div class="chapter__copy">
+          <span class="chapter__num">02</span>
+          <h2 class="chapter__title" data-i18n="sec3_title">복잡한 공정을 지능형 워크플로우로</h2>
+          <p class="chapter__sub" data-i18n="sec3_sub">스마트 팩토리부터 비즈니스 자동화까지 최첨단 워크플로우를 제공합니다.</p>
+        </div>
+      </div>
+    </section>
 
-          <article class="feature-item">
-            <div class="feature-item__content">
-              <img src="assets/icons/efficiency.svg" width="96" height="96" alt="" />
-              <h3 data-i18n="menu_solutions">효율성</h3>
-              <p data-i18n="solutions_desc">복잡한 아날로그 공정을 지능형 디지털 워크플로우로 전환합니다.</p>
-            </div>
-          </article>
+    <section class="chapter" data-chapter="3" id="data">
+      <div class="chapter__stick">
+        <div class="chapter__copy">
+          <span class="chapter__num">03</span>
+          <h2 class="chapter__title" data-i18n="sec4_title">데이터에서 가치를, 기술에서 미래를</h2>
+          <p class="chapter__sub" data-i18n="sec4_sub">사람과 인공지능이 결합하여 전례 없는 시너지를 생성합니다.</p>
+        </div>
+      </div>
+    </section>
 
-          <article class="feature-item">
-            <div class="feature-item__content">
-              <img src="assets/icons/value.svg" width="96" height="96" alt="" />
-              <h3 data-i18n="menu_impact">가치</h3>
-              <p data-i18n="impact_desc">사람과 인공지능이 결합해 전례 없는 파괴적 가치를 창출합니다.</p>
-            </div>
-          </article>
+    <section class="chapter" data-chapter="4" id="global">
+      <div class="chapter__stick">
+        <div class="chapter__copy">
+          <span class="chapter__num">04</span>
+          <h2 class="chapter__title" data-i18n="sec5_title">전 세계 어디서나 ENXUA의 지능형 엔진을 만나보세요</h2>
+          <p class="chapter__sub" data-i18n="sec5_sub">글로벌 노드를 통한 클라우드 기반 인공지능 엣지 컴퓨팅을 지원합니다.</p>
+        </div>
+      </div>
+    </section>
 
-          <article class="feature-item">
-            <div class="feature-item__content">
-              <img src="assets/icons/connect.svg" width="96" height="96" alt="" />
-              <h3 data-i18n="menu_global">연결</h3>
-              <p data-i18n="global_desc">글로벌 노드를 통한 클라우드 AI 엣지 컴퓨팅으로 세계를 연결합니다.</p>
-            </div>
-          </article>
-
+    <!-- ===== Vision: the whole world, each pillar is an island ===== -->
+    <section class="chapter chapter--vision" data-chapter="5" id="vision">
+      <div class="chapter__stick">
+        <div class="pins" aria-hidden="true">
+          <span class="pin" data-pin="gate" data-i18n="menu_core">정체성</span>
+          <span class="pin" data-pin="factory" data-i18n="menu_solutions">효율성</span>
+          <span class="pin" data-pin="data" data-i18n="menu_impact">가치</span>
+          <span class="pin" data-pin="globe" data-i18n="menu_global">연결</span>
+        </div>
+        <div class="vision__copy">
+          <h2 class="vision__title" data-i18n="vision_title">디지털 생태계의<br />새로운 지평을 열다</h2>
+          <ul class="pillars">
+            <li class="pillar-row">
+              <button type="button" class="pillar-row__btn" data-goto="1">
+                <img src="assets/icons/identity.svg" width="44" height="44" alt="" />
+                <span>
+                  <strong data-i18n="menu_core">정체성</strong>
+                  <span class="pillar-row__desc" data-i18n="core_desc">완벽한 디지털 코드 영역으로의 전환을 이끄는 엔터프라이즈 AI 기업입니다.</span>
+                </span>
+              </button>
+            </li>
+            <li class="pillar-row">
+              <button type="button" class="pillar-row__btn" data-goto="2">
+                <img src="assets/icons/efficiency.svg" width="44" height="44" alt="" />
+                <span>
+                  <strong data-i18n="menu_solutions">효율성</strong>
+                  <span class="pillar-row__desc" data-i18n="solutions_desc">복잡한 아날로그 공정을 지능형 디지털 워크플로우로 전환합니다.</span>
+                </span>
+              </button>
+            </li>
+            <li class="pillar-row">
+              <button type="button" class="pillar-row__btn" data-goto="3">
+                <img src="assets/icons/value.svg" width="44" height="44" alt="" />
+                <span>
+                  <strong data-i18n="menu_impact">가치</strong>
+                  <span class="pillar-row__desc" data-i18n="impact_desc">사람과 인공지능이 결합해 전례 없는 파괴적 가치를 창출합니다.</span>
+                </span>
+              </button>
+            </li>
+            <li class="pillar-row">
+              <button type="button" class="pillar-row__btn" data-goto="4">
+                <img src="assets/icons/connect.svg" width="44" height="44" alt="" />
+                <span>
+                  <strong data-i18n="menu_global">연결</strong>
+                  <span class="pillar-row__desc" data-i18n="global_desc">글로벌 노드를 통한 클라우드 AI 엣지 컴퓨팅으로 세계를 연결합니다.</span>
+                </span>
+              </button>
+            </li>
+          </ul>
         </div>
       </div>
     </section>
 
     <!-- ===== FAQ ===== -->
-    <section class="faq" id="faq">
+    <section class="faq" id="faq" data-solid>
       <h2 class="faq__title reveal" data-i18n="faq_title">ENXUA는 무엇을 하나요?</h2>
       <div class="faq__list">
 
@@ -233,7 +231,7 @@
     </section>
 
     <!-- ===== CTA + Contact ===== -->
-    <section class="cta-section" id="cta">
+    <section class="cta-section" id="cta" data-chapter="6">
       <div class="cta-section__grid">
         <div class="cta-section__info">
           <h2 class="reveal" data-i18n="sec6_title">당신의 다음 DX 파트너,<br />ENXUA</h2>
